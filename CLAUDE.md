@@ -45,6 +45,12 @@ Estados: 🆕 nueva · 🔍 en estudio · ✅ aplicada · ❌ descartada
 | 2026-12-06 | ídem | **Ponytail** — hace que Claude escriba menos código | ❌ | Ahorro real medido ~10 % (no 50 %), y es para programar; Gorka no programa. |
 | 2026-12-06 | ídem | **FreeLLMAPI** — junta modelos gratuitos en una API | ❌ | No sirve para Claude Code con suscripción; modelos gratis peores y pueden usar los datos. Nada de trabajo por ahí. |
 | 2026-12-06 | ídem | **Lemo Opuscar** — vídeos animados hechos con código | ❌ | Curioso, pero 30-60 min y muchos tokens por vídeo; sin uso en su trabajo. |
+| 2026-12-06 | Reel @Víctor Corral «5 plugins para Claude Code» (`instagram.com/share/BAIK_8qd5X`) | **Claude Code Setup** (oficial de Anthropic) — analiza el proyecto y recomienda skills, hooks y automatizaciones | 🆕 | Solo lee, no cambia nada. Probarlo sobre el repo `obras` desde un chat de obras y quedarse con 1-2 recomendaciones útiles. |
+| 2026-12-06 | ídem | **Task Observer** — detecta lo que corriges a menudo y propone convertirlo en skill/regla | 🔍 | La idea encaja (Gorka corrige criterios de obra a menudo), pero es de un particular. Alternativa sin instalar nada: regla en `obras/CLAUDE.md` para que Claude proponga apuntar en la ficha cada corrección repetida. |
+| 2026-12-06 | ídem | **claude-mem** — memoria entre sesiones | ❌ | Guarda en una base de datos local, y los chats en la nube se borran al cerrar: no serviría. Ya lo cubren los `CLAUDE.md` y `MIS-TAREAS.md` en git. |
+| 2026-12-06 | ídem | **Headroom** — comprime logs/archivos para ahorrar tokens | ❌ | Pensado para programadores con logs grandes. |
+| 2026-12-06 | ídem | **OmniRoute** — pasar a modelos gratis al agotar el límite | ❌ | Igual que FreeLLMAPI: modelos peores y datos fuera. Para él, ya existe Codex como «repuesto». |
+| 2026-12-06 | Reel @Gonzalo López «Apple + Claude, haz tu app» (`instagram.com/share/BCP_a5SjYu`) | Plan de negocio para hacer apps de iPhone con Claude | ❌ | Captación de seguidores («comenta APLICACIÓN»); nada aplicable a su trabajo. |
 
 ## Registro
 | Fecha | Qué | Quién |
