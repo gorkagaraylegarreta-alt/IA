@@ -40,6 +40,7 @@ Estados: 🆕 nueva · 🔍 en estudio · ✅ aplicada · ❌ descartada
 | Fecha | Origen | Idea | Estado | Notas |
 |---|---|---|---|---|
 | 2026-12-06 | Instagram `instagram.com/share/FZnTaRrPn` | [PENDIENTE: no se pudo abrir desde `obras`; reintentar o pedir captura] | 🆕 | |
+| 2026-12-06 | Instagram `instagram.com/share/F0ARJ2FIx` | [PENDIENTE: no se pudo abrir desde `obras`; reintentar o pedir captura] | 🆕 | |
 
 ## Registro
 | Fecha | Qué | Quién |
