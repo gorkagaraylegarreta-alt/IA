@@ -135,13 +135,88 @@ function rail(p,y,x1=-30,x2=1340) {
 function railSection(p,x,y) {
   shape(p,`M${x-13} ${y}h26v7h-9v13h13v5h-34v-5h13v-13h-9z`,"url(#metal)",{stroke:"#a7c3dd","stroke-width":1});
 }
-function insulator(p,x,y,angle) {
-  const g=group(p,`${translate(x,y)} rotate(${angle})`);
-  rect(g,-31,-5,62,10,"#819eb8",{rx:4});
-  for(const dx of [-19,-7,5,17]) {
-    svg(g,"ellipse",{cx:dx,cy:0,rx:5,ry:13,fill:"#ad8764",stroke:"#f1cb92","stroke-width":2});
+function tube(p,d,width=11) {
+  line(p,d,"#263f59",width+4);
+  line(p,d,"url(#tube)",width);
+}
+function ceramic(p,x,y,angle,length,bells=false) {
+  const g=group(p,`${translate(x,y)} rotate(${angle}) scale(${length/38})`);
+  rect(g,0,-4,38,8,"url(#metal)",{rx:3});
+  rect(g,7,-5,24,10,"#ad8764",{rx:3,stroke:"#74553d"});
+  for(const dx of [10,19,28]) {
+    const profile=bells?"M-4-5Q-3-8-2-10Q0-13 3-12L3 12Q0 13-2 10Q-3 8-4 5Z":"M-3-5Q-2-8-2-11Q0-14 3-11V11Q0 14-2 11Q-2 8-3 5Z";
+    shape(g,profile,"#ad8764",{transform:translate(dx,0),stroke:"#f1cb92","stroke-width":1.4});
   }
-  return g;
+}
+function ca6rt(p,x,top,base) {
+  rect(p,x-14,base-4,28,5,"url(#metal)",{rx:2,stroke:"#344b65"});
+  for(const dx of [-10,10]) bolt(p,x+dx,base-4,2.8);
+  ceramic(p,x,base-3,-90,base-3-top);
+  rect(p,x-7,top-2,14,4,"url(#metal)",{rx:2});
+}
+function bracket(p,x,y,pivot=false) {
+  rect(p,x-14,y-7,16,14,"url(#metal)",{rx:2,stroke:"#263f59","stroke-width":2});
+  bolt(p,x-10,y-4,2.5);
+  bolt(p,x-10,y+4,2.5);
+  circle(p,x,y,pivot?6:4,"url(#metal)",{stroke:"#263f59","stroke-width":2});
+  bolt(p,x,y,pivot?3:2);
+}
+function cantilever(p,outside=false) {
+  const brackets=group(p), body=group(p), stay=group(p), extension=group(p), carrier=group(p), registration=group(p);
+  bracket(brackets,331,178);
+  bracket(brackets,339,315,true);
+  tube(body,"M339 315 628 175");
+  bolt(body,339,315,3);
+  line(stay,"M331 178 628 175","#263f59",6);
+  line(stay,"M331 178 628 175",steel,4);
+  rect(stay,350,173.5,30,7,"url(#metal)",{rx:2,stroke:"#263f59","stroke-width":1.5});
+  line(stay,"M356 177H374","#38516a",1.5);
+  if(outside) {
+    tube(extension,"M628 175H813Q820 175 827 181L880 211 890 245");
+  } else {
+    line(extension,"M628 175H786","#263f59",15);
+    rect(extension,622.5,169.5,169,11,"url(#tube)",{rx:5.5});
+  }
+  bolt(extension,628,175,3);
+  ca6rt(carrier,704,137,171);
+  circle(carrier,704,131,22,"url(#spark)",{opacity:.48});
+  circle(carrier,704,131,7,copper,{stroke:"#ffcd92","stroke-width":3});
+  circle(carrier,702,129,2,"#ffe8bc");
+  line(registration,"M694 183 704 199 714 183",steel,3);
+  rect(registration,697,199,14,20,"url(#metal)",{rx:2,stroke:"#344b65","stroke-width":1.5});
+  line(registration,outside?"M704 219Q700 227 704 241V280":"M704 219V280","#a4b9cc",outside?1.8:3);
+  const stages=[brackets,body,stay,extension,carrier,registration];
+  return {stages,registration,carrier};
+}
+function registrationArm(p,x,contactX) {
+  const direction=Math.sign(contactX-x);
+  const arm=`M${x} 283L${contactX-direction*9} 309Q${contactX} 311 ${contactX} 318`;
+  line(p,arm,"#263f59",7);
+  line(p,arm,steel,4);
+  rect(p,x-4,274,8,13,"url(#metal)",{rx:2,stroke:"#344b65"});
+  bolt(p,x,280,2.5);
+  rect(p,contactX-5,309,10,5,"url(#metal)",{rx:2,stroke:"#344b65"});
+}
+function ca1rttg(p) {
+  const assembly=cantilever(p);
+  const g=assembly.registration;
+  line(g,"M500 247 523 266 534 270 M515 240 523 266",steel,3);
+  ceramic(g,523,266,19,40,true);
+  line(g,"M561 279Q566 280 571 280H716","#263f59",8);
+  line(g,"M561 279Q566 280 571 280H716",steel,5);
+  bolt(g,704,280,3);
+  registrationArm(g,602,705);
+  return assembly;
+}
+function ca10rttg(p) {
+  const assembly=cantilever(p,true);
+  const g=assembly.registration;
+  line(g,"M890 245l2 9",steel,5);
+  ceramic(g,892,254,160,40,true);
+  line(g,"M854 268Q833 280 818 280H692","#263f59",8);
+  line(g,"M854 268Q833 280 818 280H692",steel,5);
+  bolt(g,704,280,3);
+  registrationArm(g,790,732);
 }
 function transverse(id) {
   const p=sceneMount();
@@ -157,44 +232,42 @@ function transverse(id) {
     line(p,"M340 473V509M610 473V497","#ae833c",2,{"stroke-dasharray":"4 6"});
     dim.push(dimension(p,340,465,610,465,"1,90 m",475,449));
   }
-  const assembly=group(p);
-  const braces=group(assembly);
-  line(braces,"M339 108 666 183H792 M339 184H792 M565 185 593 263 706 317","#263f59",17);
-  line(braces,"M339 108 666 183H792 M339 182H792 M565 184 593 260 706 314","url(#tube)",11);
-  line(braces,"M629 183V196 M718 182V205",steel,7);
-  for(const [x,y] of [[565,183],[667,183],[779,183],[592,261]]) bolt(braces,x,y,5);
-  const isolators=group(assembly);
-  insulator(isolators,399,122,13); insulator(isolators,399,182,0);
-  if(id==="mensula") {
-    leader(p,"M405 114 451 58H546",555,62,"Aisladores");
-    leader(p,"M682 186 754 231H827",836,237,"Tubo y tirante");
-    leader(p,"M661 293 724 365H795",804,373,"Brazo de atirantado");
+  const inside=group(p);
+  const {stages,carrier}=ca1rttg(inside);
+  const animated=id==="mensula";
+  let outside;
+  if(animated) {
+    leader(stages[1],"M421 276 433 321",380,343,"Tubo inclinado");
+    leader(stages[2],"M463 176V122L483 103",491,108,"Tirante");
+    leader(stages[4],"M716 153 759 108H774",782,113,"Aislador Ca6RT (sustentador)");
+    leader(stages[5],"M540 285 552 371",447,393,"Aislador de atirantado");
+    leader(stages[5],"M664 304 752 368H777",785,374,"Brazo de atirantado");
+    label(inside,895,70,"Ca1RTTG · atirantado dentro","small");
+    outside=group(p);
+    ca10rttg(outside);
+    label(outside,895,70,"Ca10RTTG · atirantado fuera","small");
   }
-  const carrier=group(p), contacts=group(p);
-  line(carrier,"M718 188V209","#abc7dd",7);
-  circle(carrier,718,210,22,"url(#spark)",{opacity:.48});
-  circle(carrier,718,210,11,copper,{stroke:"#ffcd92","stroke-width":3});
-  circle(carrier,715,207,3,"#ffe8bc");
-  if(id==="sustentador") leader(carrier,"M736 210H828L870 248H945",954,255,"Sustentador");
-  line(contacts,"M716 224V300 M723 224V300","#a4b9cc",3);
+  if(id==="sustentador") leader(carrier,"M716 131H828L870 105H945",954,111,"Sustentador");
+  const contacts=group(p);
   for(const x of [705,732]) {
     circle(contacts,x,318,12,copper,{stroke:"#ffca90","stroke-width":2.5,...glow});
     line(contacts,`M${x-4} 313h8`,"#ffe0b8",2);
   }
   if(id==="hilos") {
-    line(p,"M741 210H855M748 318H1049M820 502H1049","#ae833c",2,{"stroke-dasharray":"4 6"});
-    dim.push(dimension(p,846,210,846,318,"1,40 m",913,274));
+    line(p,"M720 131H855M748 318H1049M820 502H1049","#ae833c",2,{"stroke-dasharray":"4 6"});
+    dim.push(dimension(p,846,131,846,318,"1,40 m",913,230));
     dim.push(dimension(p,1033,318,1033,502,"5,30 m",1100,414));
   }
   return (u)=>{
     const growth=id==="poste"?1-(1-clamp(u*5))**3:1;
     support.mast.setAttribute("transform",`${translate(310,534)} scale(1 ${growth})`);
-    fade(assembly,id==="poste"?0:1);
-    const a=id==="mensula"?1-(1-clamp(u*5))**3:1;
-    braces.setAttribute("transform",`translate(339 0) scale(${a} 1) translate(-339 0)`);
-    fade(isolators,id==="mensula"?u*6-.5:1);
-    fade(carrier,id==="sustentador"?u*5-.5:Number(id==="hilos"));
-    fade(contacts,id==="hilos"?u*5-.5:0);
+    if(animated) {
+      stages.forEach((stage,i)=>fade(stage,(u-i*.073)/.075));
+      const mix=clamp((u-.55)/.10);
+      fade(inside,1-mix);
+      fade(outside,mix);
+      fade(contacts,(u-.365)/.075);
+    }
     dim.forEach((d,i)=>revealDimension(d,u*4-.5-i*.2));
   };
 }
@@ -243,26 +316,34 @@ function longitudinal(id) {
   const intro=id==="intro";
   const p=sceneMount(intro?425:535,intro?213:207);
   const yRail=580, top=83, support=167, contact=330;
-  const xs=[78,665,1252], span=xs[1]-xs[0];
+  const xs=[78,665,1252], span=xs[1]-xs[0], supportOffset=27;
   rail(p,yRail,-60,1380);
   const poles=group(p), fittings=group(p), cables=group(p), hangers=group(cables);
   const earth=group(p);
   for(const x of xs) {
     post(poles,x,top,yRail,33);
-    line(fittings,`M${x+16} 116l51 46h-54 M${x+49} 164l-16 130 11 40`,"url(#tube)",7);
-    insulator(fittings,x+34,163,0);
-    bolt(fittings,x+44,330,5);
+    const mount=group(fittings,translate(x+supportOffset,0));
+    line(mount,"M-16 196H11","#263f59",11);
+    rect(mount,-16,192.5,27,7,"url(#tube)",{rx:3.5});
+    bolt(mount,-13,196,3);
+    ca6rt(mount,0,support+1,192);
+    line(mount,"M-7 200 0 212 7 200M0 219V286","#a4b9cc",3);
+    rect(mount,-5,212,10,12,"url(#metal)",{rx:2,stroke:"#344b65"});
+    line(mount,"M0 286 22 322Q26 325 26 330","#263f59",6);
+    line(mount,"M0 286 22 322Q26 325 26 330",steel,3);
+    bolt(mount,26,contact,3);
   }
-  const d=`M-60 202Q9 188 78 167Q371.5 327 665 167Q958.5 327 1252 167Q1316 191 1380 202`;
+  const [first,middle,last]=xs.map(x=>x+supportOffset);
+  const d=`M-60 202Q${(first-60)/2} 188 ${first} ${support}Q${first+span/2} 327 ${middle} ${support}Q${middle+span/2} 327 ${last} ${support}Q${(last+1380)/2} 191 1380 202`;
   const carrier=line(cables,d,steel,5);
   line(cables,d,"#d2e5f5",1.4,{transform:"translate(0 -2)"});
   pair(cables,"M-60 330H1380");
   const pairs=[];
   for(const a of xs.slice(0,-1)) for(const i of range(6)) {
-    const x=a+67+i*90;
+    const x=a+supportOffset+67+i*90;
     const g=group(hangers);
     for(const dx of [-8,8]) {
-      const t=(x+dx-a)/span, y=support+320*t*(1-t);
+      const t=(x+dx-a-supportOffset)/span, y=support+320*t*(1-t);
       line(g,`M${x+dx} ${y}V${contact+(dx>0?8:0)}`,id==="pendolas"?"#e8bc82":"#91a8be",3);
       circle(g,x+dx,y,3.5,"#cbd9e7");
       circle(g,x+dx,contact+(dx>0?8:0),3,"#f8ba7e");
@@ -299,7 +380,7 @@ function longitudinal(id) {
   const detail=group(p);
   leader(detail,`M${focus} 343v48l22 24h66`,focus+95,422,"Pareja de péndolas");
   const dim=dimension(detail,focus-8,369,focus+8,369,"0,5 m",focus,462);
-  const pulse=circle(p,78,167,9,"#fff2b4",glow);
+  const pulse=circle(p,first,support,9,"#fff2b4",glow);
   const length=carrier.getTotalLength();
   let low=0, high=length;
   for(let i=0;i<20;i++) {
@@ -318,7 +399,7 @@ function longitudinal(id) {
       ({x,y}=carrier.getPointAtLength(lerp(length*.095,junction,cycle/.38)));
     } else if(cycle<.68) {
       x=focus-8;
-      const t=(x-78)/span;
+      const t=(x-first)/span;
       y=lerp(support+320*t*(1-t),contact,(cycle-.38)/.30);
     } else {
       x=lerp(focus-8,focus+250,(cycle-.68)/.32);
@@ -550,7 +631,7 @@ const config={
   intro:{title:"Pieza a pieza",piece:"CA-160",view:LONG,rows:[["160 km/h","Velocidad máxima",160],["3 kV c.c.","Tensión de diseño",3]],build:longitudinal,zoom:[1,1.11,1030,570,-39,-14]},
   poste:{title:"Poste y cimentación",piece:"Poste metálico",view:TRANS,rows:[["Tipos X o Z","Anclados con pernos"],["1,90 m","De la cara del poste al carril"]],build:transverse,zoom:[.96,1.02,960,563,8,5]},
   tierra:{title:"Cable de tierra",piece:"Cable de tierra",view:LONG,rows:[["LA-110","Aluminio-acero"],["116,2 mm²","Sección del cable"],["< 10 Ω","Resistencia de la toma"]],build:longitudinal,zoom:[.98,1,1190,470,0,-4]},
-  mensula:{title:"Ménsula tubular",piece:"Ménsula",view:TRANS,rows:[["Tubo y tirante","Montaje sobre aisladores"],["Brazo de atirantado","Posiciona los hilos sobre la vía"]],build:transverse,zoom:[1.02,1.32,1070,455,1,12]},
+  mensula:{title:"Ménsula tubular",piece:"Ménsula",view:TRANS,rows:[["Tubo y tirante","Aislamiento junto a los cables"],["Brazo de atirantado","Posiciona los hilos sobre la vía"]],build:transverse,zoom:[1.3,1.4,1130,380,0,0]},
   sustentador:{title:"Sustentador",piece:"Sustentador",view:TRANS,rows:[["Cu 153 mm²","Sección de cobre",153],["1.425 kg","Tensión mecánica",1425]],build:transverse,zoom:[1.1,1.27,1190,443,5,25]},
   hilos:{title:"Hilos de contacto",piece:"Hilos de contacto",view:TRANS,rows:[["2 × Cu 107 mm²","Cobre ranurado"],["1.050 kg","Tensión mecánica de cada hilo",1050],["5,30 m","Altura nominal sobre el carril"]],build:transverse,zoom:[1.02,1.13,1190,553,0,1]},
   pendolas:{title:"Péndolas conductoras",piece:"Péndolas",view:LONG,rows:[["Co6 · Cu 25 mm²","Cobre extraflexible"],["0,5 m","Separación dentro de la pareja"],["Equipotenciales","Unen sustentador e hilos"]],build:longitudinal,zoom:[1.04,1.42,1050,539,68,10]},
@@ -566,6 +647,7 @@ const easing=gsap.parseEase("power2.inOut");
 let total=0;
 const numberFormat=new Intl.NumberFormat("es-ES",{useGrouping:false});
 const formatInteger=n=>numberFormat.format(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const sentenceSegmenter=new Intl.Segmenter("es",{granularity:"sentence"});
 const scenes=window.ESCENAS.map(({id,texto},index)=>{
   const info=config[id], duration=window.DUR[id], start=total;
   total+=duration;
@@ -573,7 +655,14 @@ const scenes=window.ESCENAS.map(({id,texto},index)=>{
   const state={phase:0, card:0};
   tl.to(state,{phase:1,duration,ease:"none"},start);
   tl.to(state,{card:1,duration:.82,ease:"power2.out"},start+.13);
-  return {id,texto,index,info,duration,start,update,element,state};
+  let characters=0;
+  const subtitles=Array.from(sentenceSegmenter.segment(texto),({segment})=>{
+    const text=segment.trim();
+    characters+=text.length;
+    return {text,characters};
+  });
+  for(const subtitle of subtitles) subtitle.end=duration*subtitle.characters/characters;
+  return {id,subtitles,index,info,duration,start,update,element,state};
 });
 window.TOTAL=total;
 let visibleScene, values=[];
@@ -590,7 +679,6 @@ window.seekTo=time=>{
     $("number").textContent=String(index+1).padStart(2,"0");
     $("title").textContent=info.title;
     $("view").textContent=info.view;
-    $("sub").textContent=scene.texto;
     $("piece").textContent=info.piece;
     $("card").className=id;
     $("data").replaceChildren();
@@ -605,6 +693,9 @@ window.seekTo=time=>{
     });
     visibleScene=scene;
   }
+  const subtitle=scene.subtitles.find(({end})=>local<end) ?? scene.subtitles.at(-1);
+  const subtitleText=subtitle?.text ?? "";
+  if($("sub").textContent!==subtitleText) $("sub").textContent=subtitleText;
   info.rows.forEach(([value,,count],i)=>{
     values[i].textContent=count==null?value:value.replace(/[\d.]+/,formatInteger(Math.round(count*state.card)));
   });

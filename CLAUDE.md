@@ -62,3 +62,5 @@ Estados: 🆕 nueva · 🔍 en estudio · ✅ aplicada · ❌ descartada
 | 2026-12-06 | Creado el espacio IA (antes `_ia/` en `obras`). Agent Reach revisado e instalado. | Claude |
 | 2026-12-06 | Creado el entorno `ia` (red completa) y el skill `ver-video`; probado con un reel de Instagram sin cuenta. Analizado el reel de los 5 plugins. | Claude |
 | 2026-12-07 | Vídeo piloto de formación «Partes de la catenaria» en `videos/partes-catenaria/` (animación SVG+GSAP, voz Piper, render Playwright+ffmpeg). | Claude |
+| 2026-12-07 | Vídeo v2 «CA-160 pieza a pieza» (`videos/ca160-partes/`, dibujos por Codex). | Claude + Codex |
+| 2026-12-07 | v3: ménsulas redibujadas según plano real Ca1RTTG/Ca10RTTG + Ca6RT + Ca8/Ca7 (Drive, 1-CGB1-23-036-Z, Gernika). Corregida la narración: en la CA-160 clásica la ménsula NO va aislada en el poste (aislador vertical bajo el sustentador y aislador en el atirantado). Subtítulos por frases. | Claude + Codex |
