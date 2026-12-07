@@ -51,6 +51,8 @@ Estados: 🆕 nueva · 🔍 en estudio · ✅ aplicada · ❌ descartada
 | 2026-12-06 | ídem | **Headroom** — comprime logs/archivos para ahorrar tokens | ❌ | Pensado para programadores con logs grandes. |
 | 2026-12-06 | ídem | **OmniRoute** — pasar a modelos gratis al agotar el límite | ❌ | Igual que FreeLLMAPI: modelos peores y datos fuera. Para él, ya existe Codex como «repuesto». |
 | 2026-12-06 | Reel @Gonzalo López «Apple + Claude, haz tu app» (`instagram.com/share/BCP_a5SjYu`) | Plan de negocio para hacer apps de iPhone con Claude | ❌ | Captación de seguidores («comenta APLICACIÓN»); nada aplicable a su trabajo. |
+| 2026-12-07 | Reel @santimunoz.ia «Claude hace tus planos en AutoCAD» (`instagram.com/share/H7ElAnCfo`) | 5 skills `santimun/autocad-claude-skills`: planta arquitectónica, cuadro de construcción, perfil de terreno, brida, diagrama unifilar (salen en DXF editable) | 🔍 | Repo no accesible (privado o se manda por DM): no revisado, no instalar a ciegas. Unifilar es de vivienda (normativa mexicana), no catenaria. **La idea sí vale:** Claude puede generar DXF con Python (ezdxf) sin esa skill → posible skill propia de planos de catenaria (croquis de cantón, esquema de alimentación, perfil). Pendiente de que Gorka diga qué plano hace más. |
+| 2026-12-07 | Reel @Fabianna Zegarra «Claude para modelos 3D» (`instagram.com/share/KfnCmFbU1`) | **Lupa** (conector `lupa.art/mcp`): de una foto a modelo 3D exportable a SketchUp | ❌ | Para arquitectura/mobiliario; sin uso en catenaria. Conector de terceros sin verificar. |
 
 ## Registro
 | Fecha | Qué | Quién |
