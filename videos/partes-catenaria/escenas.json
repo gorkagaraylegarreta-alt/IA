@@ -1,0 +1,13 @@
+[
+  {"id": "intro", "texto": "La catenaria es la instalación que lleva la energía eléctrica al tren. Vamos a ver sus partes principales."},
+  {"id": "poste", "texto": "Todo empieza en el poste. Los postes se colocan a lo largo de la vía, sobre su cimentación, y sostienen el resto de la instalación."},
+  {"id": "mensula", "texto": "En el poste se monta la ménsula: el brazo que sale hacia la vía y sujeta los cables por encima del tren. Va separada del poste por aisladores."},
+  {"id": "sustentador", "texto": "El cable que se apoya en la ménsula es el sustentador, también llamado cable portador. Entre poste y poste forma una curva, y de esa curva viene el nombre de catenaria."},
+  {"id": "pendolas", "texto": "Del sustentador cuelgan las péndolas: cables cortos y verticales que sujetan el hilo de contacto y lo mantienen a la altura correcta."},
+  {"id": "hilo", "texto": "El hilo de contacto es el cable de cobre por el que roza el pantógrafo. Por él le llega la corriente al tren."},
+  {"id": "pantografo", "texto": "El pantógrafo, en el techo del tren, se apoya contra el hilo de contacto y recoge la corriente mientras el tren avanza."},
+  {"id": "zigzag", "texto": "Visto desde arriba, el hilo de contacto no va recto: el atirantado lo coloca en zigzag respecto al eje de la vía. Así el pantógrafo se desgasta por igual y no siempre en el mismo punto."},
+  {"id": "alimentacion", "texto": "La energía sale de la subestación. Los alimentadores, o feeders, la llevan hasta la catenaria, y la corriente vuelve a la subestación por los carriles."},
+  {"id": "canton", "texto": "La catenaria se divide en tramos llamados cantones. En cada extremo, los cables se anclan y se tensan con contrapesos, que mantienen la tensión aunque cambie la temperatura. Entre cantón y cantón, los seccionamientos dejan pasar al pantógrafo sin perder el contacto."},
+  {"id": "cierre", "texto": "Poste, ménsula, sustentador, péndolas, hilo de contacto, atirantado, alimentación y compensación. Juntas forman la catenaria. Y recuerda: trátala siempre como si estuviera en tensión."}
+]

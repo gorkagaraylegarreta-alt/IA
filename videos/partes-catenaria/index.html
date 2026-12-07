@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Partes de la catenaria</title>
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d1a2b;font-family:"DejaVu Sans","Liberation Sans",Arial,sans-serif}
+  svg{position:absolute;inset:0}
+  .lbl{font-size:30px;fill:#ffd166;font-weight:700}
+  .lbl2{font-size:24px;fill:#cfe0f5}
+  .muted{fill:#7f9bbd}
+  #head{position:absolute;left:80px;top:56px;color:#fff}
+  #kicker{font-size:22px;letter-spacing:6px;color:#7fb7ff;font-weight:700}
+  #title{font-size:64px;font-weight:800;margin-top:6px;line-height:1.05}
+  #num{display:inline-block;background:#ffb703;color:#0d1a2b;border-radius:10px;padding:0 14px;margin-right:18px}
+  #sub{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;width:1500px;text-align:center;
+       font-size:30px;line-height:1.35;color:#fff;background:rgba(5,12,22,.72);border-radius:14px;padding:14px 26px}
+  #view{position:absolute;right:80px;top:70px;font-size:22px;color:#7fb7ff;letter-spacing:3px;font-weight:700}
+</style>
+</head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#16283f" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#55708f" stroke-width="3"/>
+    </pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#ffb703" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- ===== VISTA LONGITUDINAL ===== -->
+  <g id="vL" transform="translate(0,-50)">
+    <rect x="0" y="900" width="1920" height="180" fill="#132338"/>
+    <line x1="0" y1="900" x2="1920" y2="900" stroke="#55708f" stroke-width="3"/>
+    <g id="L_via">
+      <g id="L_sleepers"></g>
+      <line x1="0" y1="884" x2="1920" y2="884" stroke="#9fb6cf" stroke-width="8"/>
+    </g>
+    <g id="L_postes">
+      <g class="poste" data-x="160"></g><g class="poste" data-x="960"></g><g class="poste" data-x="1760"></g>
+    </g>
+    <path id="L_sust" d="M0,330 Q80,306 160,300 Q560,420 960,300 Q1360,420 1760,300 Q1840,306 1920,330" fill="none" stroke="#8fb3d9" stroke-width="5"/>
+    <g id="L_pend"></g>
+    <line id="L_hilo" x1="0" y1="440" x2="1920" y2="440" stroke="#e08a3c" stroke-width="6"/>
+    <!-- alimentación -->
+    <g id="L_sub" opacity="0">
+      <rect x="40" y="700" width="250" height="180" rx="8" fill="#22354f" stroke="#7fb7ff" stroke-width="3"/>
+      <path d="M40,700 L165,640 L290,700Z" fill="#22354f" stroke="#7fb7ff" stroke-width="3"/>
+      <path d="M150,740 L180,740 L160,785 L190,785 L145,850 L160,800 L135,800Z" fill="#ffb703"/>
+      <text x="165" y="930" text-anchor="middle" class="lbl">Subestación</text>
+    </g>
+    <path id="L_feeder" d="M240,700 L240,232 L1700,232" fill="none" stroke="#c77dff" stroke-width="5" opacity="0"/>
+    <line id="L_feedcon" x1="960" y1="232" x2="960" y2="300" stroke="#c77dff" stroke-width="5" opacity="0"/>
+    <path id="F_ida" d="M240,700 L240,232 L960,232 L960,440 L1470,440" fill="none" stroke="#ffd166" stroke-width="7" stroke-dasharray="18 26" opacity="0"/>
+    <path id="F_vuelta" d="M1470,884 L240,884 L240,880" fill="none" stroke="#4cc9f0" stroke-width="7" stroke-dasharray="18 26" opacity="0"/>
+    <!-- tren -->
+    <g id="L_tren" transform="translate(-1400,0)">
+      <rect x="0" y="600" width="1100" height="250" rx="34" fill="#d9e4f2"/>
+      <rect x="0" y="600" width="1100" height="40" rx="20" fill="#b9c9dc"/>
+      <rect x="40" y="680" width="1020" height="70" rx="12" fill="#2b4466"/>
+      <rect x="0" y="790" width="1100" height="16" fill="#ffb703"/>
+      <circle cx="140" cy="866" r="20" fill="#1b2a3d"/><circle cx="220" cy="866" r="20" fill="#1b2a3d"/>
+      <circle cx="880" cy="866" r="20" fill="#1b2a3d"/><circle cx="960" cy="866" r="20" fill="#1b2a3d"/>
+      <g id="L_panto">
+        <path d="M480,600 L560,520 L520,446 M560,520 L640,600" fill="none" stroke="#1b2a3d" stroke-width="9" stroke-linejoin="round"/>
+        <rect x="470" y="440" width="100" height="12" rx="5" fill="#1b2a3d"/>
+        <circle id="L_chispa" cx="520" cy="440" r="26" fill="url(#glow)" opacity="0"/>
+      </g>
+    </g>
+    <!-- etiquetas longitudinales -->
+    <g id="T_sust" opacity="0"><line x1="1360" y1="356" x2="1360" y2="236" stroke="#ffd166" stroke-width="3"/><text x="1360" y="222" text-anchor="middle" class="lbl">Sustentador (cable portador)</text></g>
+    <g id="T_cat" opacity="0"><text x="560" y="395" text-anchor="middle" class="lbl2">la curva = «catenaria»</text></g>
+    <g id="T_pend" opacity="0"><line x1="1310" y1="400" x2="1420" y2="530" stroke="#ffd166" stroke-width="3"/><text x="1430" y="555" class="lbl">Péndolas</text></g>
+    <g id="T_hilo" opacity="0"><line x1="560" y1="444" x2="560" y2="530" stroke="#ffd166" stroke-width="3"/><text x="560" y="565" text-anchor="middle" class="lbl">Hilo de contacto (cobre)</text></g>
+    <g id="T_panto" opacity="0"><text x="0" y="0" class="lbl" id="T_panto_t">Pantógrafo</text></g>
+    <g id="T_feeder" opacity="0"><text x="1200" y="218" class="lbl">Alimentador (feeder)</text></g>
+    <g id="T_vuelta" opacity="0"><text x="700" y="960" class="lbl" fill="#4cc9f0" style="fill:#4cc9f0">Retorno por los carriles</text></g>
+    <g id="T_poste" opacity="0"><line x1="980" y1="700" x2="1060" y2="660" stroke="#ffd166" stroke-width="3"/><text x="1070" y="660" class="lbl">Poste</text>
+      <line x1="960" y1="940" x2="1060" y2="990" stroke="#ffd166" stroke-width="3"/><text x="1070" y="1000" class="lbl">Cimentación</text></g>
+  </g>
+
+  <!-- ===== VISTA TRANSVERSAL ===== -->
+  <g id="vT" opacity="0" transform="translate(0,-70)">
+    <rect x="0" y="900" width="1920" height="180" fill="#132338"/>
+    <line x1="0" y1="900" x2="1920" y2="900" stroke="#55708f" stroke-width="3"/>
+    <path d="M760,900 L860,860 L1340,860 L1440,900Z" fill="#2a3b52"/>
+    <rect x="800" y="850" width="600" height="18" fill="#6b5a45"/>
+    <rect x="1050" y="836" width="14" height="16" fill="#9fb6cf"/><rect x="1136" y="836" width="14" height="16" fill="#9fb6cf"/>
+    <g id="T_tren">
+      <rect x="985" y="560" width="230" height="270" rx="40" fill="#d9e4f2"/>
+      <rect x="1005" y="610" width="190" height="60" rx="8" fill="#2b4466"/>
+      <path d="M1060,560 L1100,500 L1140,560 M1100,500 L1100,450" stroke="#1b2a3d" stroke-width="9" fill="none"/>
+      <rect x="1035" y="440" width="130" height="12" rx="5" fill="#1b2a3d"/>
+    </g>
+    <g id="X_poste">
+      <rect x="560" y="900" width="110" height="90" fill="url(#hatch)" stroke="#55708f" stroke-width="2"/>
+      <rect x="600" y="230" width="30" height="670" fill="#8fb3d9"/>
+    </g>
+    <g id="X_mensula">
+      <line x1="630" y1="250" x2="1000" y2="318" stroke="#cfe0f5" stroke-width="6"/>
+      <line x1="630" y1="320" x2="1180" y2="320" stroke="#cfe0f5" stroke-width="10"/>
+      <line x1="630" y1="410" x2="1040" y2="410" stroke="#cfe0f5" stroke-width="8"/>
+      <g fill="#b06ab3"><rect x="640" y="304" width="44" height="32" rx="10"/><rect x="640" y="395" width="44" height="30" rx="10"/><rect x="644" y="236" width="40" height="28" rx="10"/></g>
+    </g>
+    <g id="X_cables">
+      <line x1="1110" y1="320" x2="1110" y2="335" stroke="#cfe0f5" stroke-width="5"/>
+      <line id="X_pend" x1="1110" y1="335" x2="1124" y2="430" stroke="#8fb3d9" stroke-width="4"/>
+      <line id="X_atir" x1="1040" y1="410" x2="1124" y2="432" stroke="#cfe0f5" stroke-width="6"/>
+      <circle id="X_sust" cx="1110" cy="335" r="11" fill="#8fb3d9"/>
+      <circle id="X_hilo" cx="1124" cy="438" r="11" fill="#e08a3c"/>
+    </g>
+    <g id="XT_poste" opacity="0"><line x1="580" y1="600" x2="420" y2="560" stroke="#ffd166" stroke-width="3"/><text x="410" y="555" text-anchor="end" class="lbl">Poste</text>
+      <line x1="560" y1="950" x2="420" y2="960" stroke="#ffd166" stroke-width="3"/><text x="410" y="970" text-anchor="end" class="lbl">Cimentación</text></g>
+    <g id="XT_mens" opacity="0"><line x1="900" y1="320" x2="900" y2="210" stroke="#ffd166" stroke-width="3"/><text x="900" y="195" text-anchor="middle" class="lbl">Ménsula</text>
+      <line x1="662" y1="304" x2="520" y2="300" stroke="#ffd166" stroke-width="3"/><text x="510" y="300" text-anchor="end" class="lbl">Aisladores</text></g>
+    <g id="XT_cab" opacity="0"><text x="1200" y="345" class="lbl2">sustentador</text><text x="1200" y="450" class="lbl2">hilo de contacto</text><text x="1200" y="397" class="lbl2 muted">péndola</text></g>
+    <g id="XT_atir" opacity="0"><text x="1000" y="470" text-anchor="end" class="lbl2">brazo de atirantado</text></g>
+  </g>
+
+  <!-- ===== VISTA EN PLANTA (zigzag) ===== -->
+  <g id="vP" opacity="0">
+    <rect x="0" y="480" width="1920" height="160" fill="#1a2b42"/>
+    <g id="P_sleepers"></g>
+    <line x1="0" y1="510" x2="1920" y2="510" stroke="#9fb6cf" stroke-width="8"/>
+    <line x1="0" y1="610" x2="1920" y2="610" stroke="#9fb6cf" stroke-width="8"/>
+    <line x1="0" y1="560" x2="1920" y2="560" stroke="#7fb7ff" stroke-width="3" stroke-dasharray="20 14"/>
+    <text x="40" y="548" class="lbl2" style="fill:#7fb7ff">eje de la vía</text>
+    <g fill="#8fb3d9"><rect x="145" y="380" width="30" height="30"/><rect x="945" y="380" width="30" height="30"/><rect x="1745" y="380" width="30" height="30"/></g>
+    <g stroke="#cfe0f5" stroke-width="5"><line x1="160" y1="410" x2="160" y2="526"/><line x1="960" y1="410" x2="960" y2="594"/><line x1="1760" y1="410" x2="1760" y2="526"/></g>
+    <polyline id="P_hilo" points="0,545 160,526 960,594 1760,526 1920,545" fill="none" stroke="#e08a3c" stroke-width="7"/>
+    <g id="P_panto"><rect x="-8" y="470" width="16" height="180" rx="6" fill="#ffffff" opacity=".85"/><circle id="P_dot" cx="0" cy="526" r="14" fill="#ffd166"/></g>
+    <g id="PT" opacity="0"><text x="960" y="700" text-anchor="middle" class="lbl">El hilo va en zigzag: el pantógrafo roza en toda su anchura</text>
+      <text x="960" y="370" text-anchor="middle" class="lbl2">atirantado</text></g>
+  </g>
+
+  <!-- ===== CANTONES ===== -->
+  <g id="vC" opacity="0" transform="translate(0,-40)">
+    <rect x="0" y="900" width="1920" height="180" fill="#132338"/>
+    <line x1="0" y1="884" x2="1920" y2="884" stroke="#9fb6cf" stroke-width="8"/>
+    <g fill="#8fb3d9"><rect x="120" y="260" width="22" height="640"/><rect x="820" y="260" width="22" height="640"/><rect x="1190" y="260" width="22" height="640"/><rect x="1780" y="260" width="22" height="640"/></g>
+    <!-- cantón 1 -->
+    <g id="C1">
+      <path d="M131,300 L300,360 Q560,420 831,380 L1201,330 L1201,300" fill="none" stroke="#8fb3d9" stroke-width="5"/>
+      <path d="M131,330 L300,440 L1100,440 L1201,350" fill="none" stroke="#e08a3c" stroke-width="6"/>
+    </g>
+    <!-- cantón 2 -->
+    <g id="C2">
+      <path d="M831,300 L831,330 L1000,368 Q1300,420 1500,370 L1791,300" fill="none" stroke="#6fd3a5" stroke-width="5"/>
+      <path d="M831,350 L940,440 L1620,440 L1791,330" fill="none" stroke="#f4a261" stroke-width="6"/>
+    </g>
+    <!-- contrapesos -->
+    <g id="C_pesos" fill="#cfe0f5">
+      <line x1="131" y1="300" x2="100" y2="300" stroke="#cfe0f5" stroke-width="4"/><line x1="100" y1="300" x2="100" y2="600" stroke="#cfe0f5" stroke-width="4"/>
+      <rect x="82" y="600" width="36" height="12"/><rect x="82" y="616" width="36" height="12"/><rect x="82" y="632" width="36" height="12"/><rect x="82" y="648" width="36" height="12"/><rect x="82" y="664" width="36" height="12"/>
+      <line x1="1791" y1="300" x2="1830" y2="300" stroke="#cfe0f5" stroke-width="4"/><line x1="1830" y1="300" x2="1830" y2="600" stroke="#cfe0f5" stroke-width="4"/>
+      <rect x="1812" y="600" width="36" height="12"/><rect x="1812" y="616" width="36" height="12"/><rect x="1812" y="632" width="36" height="12"/><rect x="1812" y="648" width="36" height="12"/><rect x="1812" y="664" width="36" height="12"/>
+    </g>
+    <rect id="C_solape" x="840" y="250" width="350" height="250" rx="16" fill="#ffd166" opacity="0"/>
+    <g id="CT1" opacity="0"><text x="520" y="520" text-anchor="middle" class="lbl" style="fill:#8fb3d9">Cantón 1</text><text x="1420" y="520" text-anchor="middle" class="lbl" style="fill:#6fd3a5">Cantón 2</text></g>
+    <g id="CT2" opacity="0"><text x="160" y="720" class="lbl">Anclaje con contrapesos</text><text x="1760" y="720" text-anchor="end" class="lbl">Anclaje con contrapesos</text></g>
+    <g id="CT3" opacity="0"><text x="1015" y="235" text-anchor="middle" class="lbl">Seccionamiento (solape)</text></g>
+  </g>
+
+  <!-- ===== CIERRE ===== -->
+  <g id="vF" opacity="0">
+    <g id="F_list" font-size="44" font-weight="700" fill="#ffffff"></g>
+    <g id="F_warn" opacity="0">
+      <rect x="1060" y="380" width="760" height="320" rx="26" fill="#3a1d12" stroke="#ffb703" stroke-width="5"/>
+      <path d="M1440,420 L1500,525 L1380,525Z" fill="#ffb703"/><text x="1440" y="512" text-anchor="middle" font-size="64" font-weight="900" fill="#3a1d12">!</text>
+      <text x="1440" y="600" text-anchor="middle" font-size="40" font-weight="800" fill="#ffd166">Trátala siempre</text>
+      <text x="1440" y="650" text-anchor="middle" font-size="40" font-weight="800" fill="#ffd166">como si estuviera en tensión</text>
+    </g>
+  </g>
+</svg>
+
+<div id="head"><div id="kicker">FORMACIÓN · CATENARIA</div><div id="title"><span id="num">01</span><span id="ttext">Partes de la catenaria</span></div></div>
+<div id="view"></div>
+<div id="sub"></div>
+
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+// --- geometría generada ---
+document.querySelectorAll("#L_postes .poste").forEach(g => {
+  const x = +g.dataset.x;
+  mk("rect", {x: x - 40, y: 900, width: 80, height: 70, fill: "url(#hatch)", stroke: "#55708f", "stroke-width": 2}, g);
+  mk("rect", {x: x - 13, y: 230, width: 26, height: 670, fill: "#8fb3d9"}, g);
+  mk("rect", {x: x - 22, y: 286, width: 44, height: 22, rx: 6, fill: "#b06ab3"}, g);
+});
+for (let x = 10; x < 1920; x += 46) mk("rect", {x, y: 888, width: 26, height: 10, fill: "#6b5a45"}, document.getElementById("L_sleepers"));
+for (let x = 10; x < 1920; x += 46) mk("rect", {x, y: 495, width: 22, height: 130, fill: "#3b3226"}, document.getElementById("P_sleepers"));
+const pend = document.getElementById("L_pend");
+[[160, 960], [960, 1760]].forEach(([a, b]) => {
+  for (let i = 1; i <= 7; i++) {
+    const t = i / 8, x = a + (b - a) * t, y = 300 + 240 * t * (1 - t);
+    mk("line", {x1: x, y1: y, x2: x, y2: 440, stroke: "#8fb3d9", "stroke-width": 3, class: "pend"}, pend);
+  }
+});
+mk("line", {x1: 40, y1: 323, x2: 40, y2: 440, stroke: "#8fb3d9", "stroke-width": 3, class: "pend"}, pend);
+mk("line", {x1: 1880, y1: 323, x2: 1880, y2: 440, stroke: "#8fb3d9", "stroke-width": 3, class: "pend"}, pend);
+const items = ["Poste", "Ménsula", "Sustentador", "Péndolas", "Hilo de contacto", "Atirantado", "Alimentación", "Compensación"];
+const fl = document.getElementById("F_list");
+items.forEach((t, i) => {
+  const g = mk("g", {class: "fi", opacity: 0}, fl);
+  mk("rect", {x: 100, y: 230 + i * 82, width: 14, height: 54, rx: 4, fill: "#ffb703"}, g);
+  const tx = mk("text", {x: 136, y: 272 + i * 82}, g); tx.textContent = t;
+});
+
+// --- utilidades ---
+const len = el => el.getTotalLength ? el.getTotalLength() : 2000;
+const draw = (sel) => document.querySelectorAll(sel).forEach(el => { const L = len(el); el.style.strokeDasharray = L; el.style.strokeDashoffset = L; });
+const ESC = window.ESCENAS, DUR = window.DUR;
+const tl = gsap.timeline({paused: true});
+window.tl = tl;
+let t0 = 0; const T = {};
+ESC.forEach(e => { T[e.id] = t0; t0 += DUR[e.id]; });
+window.TOTAL = t0 + 1.5;
+
+// subtítulos y títulos
+const titulos = {intro: "Partes de la catenaria", poste: "Poste", mensula: "Ménsula", sustentador: "Sustentador", pendolas: "Péndolas",
+  hilo: "Hilo de contacto", pantografo: "Pantógrafo", zigzag: "Atirantado y zigzag", alimentacion: "Alimentación", canton: "Cantones y compensación", cierre: "Resumen"};
+const vistas = {intro: "VISTA LONGITUDINAL", poste: "VISTA TRANSVERSAL", mensula: "VISTA TRANSVERSAL", sustentador: "VISTA LONGITUDINAL", pendolas: "VISTA LONGITUDINAL",
+  hilo: "VISTA LONGITUDINAL", pantografo: "VISTA LONGITUDINAL", zigzag: "VISTA EN PLANTA", alimentacion: "ESQUEMA DE ALIMENTACIÓN", canton: "ESQUEMA DE CANTONES", cierre: ""};
+ESC.forEach((e, i) => {
+  tl.call(() => {
+    document.getElementById("sub").textContent = e.texto;
+    document.getElementById("ttext").textContent = titulos[e.id];
+    document.getElementById("num").textContent = String(i + 1).padStart(2, "0");
+    document.getElementById("view").textContent = vistas[e.id];
+  }, null, T[e.id] + 0.001);
+});
+// call() no se ejecuta al hacer seek hacia atrás de forma fiable: lo resolvemos en seekTo
+window.seekTo = (t) => {
+  tl.seek(t, false);
+  let cur = ESC[0], idx = 0;
+  ESC.forEach((e, i) => { if (t >= T[e.id]) { cur = e; idx = i; } });
+  document.getElementById("sub").textContent = cur.texto;
+  document.getElementById("ttext").textContent = titulos[cur.id];
+  document.getElementById("num").textContent = String(idx + 1).padStart(2, "0");
+  document.getElementById("view").textContent = vistas[cur.id];
+};
+
+// estado inicial
+draw("#L_sust, #L_hilo, .pend, #L_feeder, #L_feedcon");
+gsap.set("#L_postes .poste", {opacity: 0});
+gsap.set("#L_via", {opacity: 0});
+
+// INTRO: se dibuja toda la instalación
+let s = T.intro;
+tl.to("#L_via", {opacity: 1, duration: .6}, s + .2)
+  .to("#L_postes .poste", {opacity: 1, duration: .5, stagger: .25}, s + .5)
+  .to("#L_sust", {strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut"}, s + 1.2)
+  .to(".pend", {strokeDashoffset: 0, duration: .25, stagger: .05}, s + 2.4)
+  .to("#L_hilo", {strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut"}, s + 2.8)
+  .to("#L_tren", {x: 1700, duration: 3.6, ease: "power1.inOut"}, s + 3.4)
+  .to("#L_chispa", {opacity: 1, duration: .15, repeat: 9, yoyo: true}, s + 4.6)
+  .to("#vL", {opacity: 0, duration: .5}, T.poste - .3)
+  .set("#L_tren", {x: 0}, T.poste);
+
+// POSTE (transversal)
+s = T.poste;
+gsap.set("#X_mensula, #X_cables, #T_tren", {opacity: 0});
+gsap.set("#X_poste", {scaleY: 0, transformOrigin: "50% 100%"});
+tl.to("#vT", {opacity: 1, duration: .5}, s)
+  .to("#X_poste", {scaleY: 1, duration: 1.4, ease: "back.out(1.4)"}, s + .4)
+  .to("#XT_poste", {opacity: 1, duration: .5}, s + 1.8)
+  .to("#T_tren", {opacity: .35, duration: .6}, s + 3);
+
+// MÉNSULA
+s = T.mensula;
+gsap.set("#X_mensula", {scaleX: 0, transformOrigin: "0% 50%"});
+tl.to("#XT_poste", {opacity: .25, duration: .4}, s)
+  .to("#X_mensula", {opacity: 1, scaleX: 1, duration: 1.4, ease: "power3.out"}, s + .3)
+  .to("#XT_mens", {opacity: 1, duration: .5}, s + 1.6)
+  .to("#X_cables", {opacity: 1, duration: .6}, s + 3)
+  .to("#XT_cab", {opacity: 1, duration: .6}, s + 3.4)
+  .to("#XT_atir", {opacity: 1, duration: .6}, s + 4)
+  .to("#vT", {opacity: 0, duration: .5}, T.sustentador - .3);
+
+// SUSTENTADOR (longitudinal, resaltado)
+s = T.sustentador;
+gsap.set("#L_tren", {x: 0});
+tl.set("#L_tren", {x: -1400}, s - .01)
+  .to("#vL", {opacity: 1, duration: .5}, s)
+  .to("#L_hilo, .pend", {opacity: .25, duration: .4}, s + .3)
+  .to("#L_sust", {stroke: "#ffd166", strokeWidth: 8, duration: .5}, s + .6)
+  .to("#T_sust", {opacity: 1, duration: .5}, s + 1)
+  .to("#T_cat", {opacity: 1, duration: .6}, s + 4.5)
+  .to("#L_sust", {y: 6, duration: .6, yoyo: true, repeat: 3, ease: "sine.inOut"}, s + 4.8);
+
+// PÉNDOLAS
+s = T.pendolas;
+tl.to("#T_sust, #T_cat", {opacity: 0, duration: .4}, s)
+  .to("#L_sust", {stroke: "#8fb3d9", strokeWidth: 5, duration: .4}, s)
+  .to(".pend", {opacity: 1, stroke: "#ffd166", strokeWidth: 5, duration: .3, stagger: .08}, s + .5)
+  .to("#T_pend", {opacity: 1, duration: .5}, s + 1.2)
+  .to("#L_hilo", {opacity: 1, duration: .5}, s + 3.5);
+
+// HILO DE CONTACTO
+s = T.hilo;
+tl.to("#T_pend", {opacity: 0, duration: .4}, s)
+  .to(".pend", {stroke: "#8fb3d9", strokeWidth: 3, duration: .4}, s)
+  .to("#L_hilo", {stroke: "#ffb15a", strokeWidth: 11, duration: .5}, s + .4)
+  .to("#T_hilo", {opacity: 1, duration: .5}, s + .9);
+
+// PANTÓGRAFO
+s = T.pantografo;
+tl.to("#T_hilo", {opacity: 0, duration: .4}, s)
+  .to("#L_hilo", {stroke: "#e08a3c", strokeWidth: 6, duration: .4}, s)
+  .to("#L_tren", {x: 900, duration: 2.6, ease: "power2.out"}, s + .3)
+  .to("#T_panto", {opacity: 1, duration: .5}, s + 2.6)
+  .to("#L_chispa", {opacity: 1, duration: .12, repeat: 15, yoyo: true}, s + 3)
+  .to("#L_tren", {x: 2100, duration: 3, ease: "power1.in"}, s + 5)
+  .to("#T_panto", {opacity: 0, duration: .3}, s + 5)
+  .to("#vL", {opacity: 0, duration: .5}, T.zigzag - .3);
+gsap.set("#T_panto", {x: 1160, y: 560});
+
+// ZIGZAG (planta)
+s = T.zigzag;
+gsap.set("#P_panto", {x: -40});
+tl.to("#vP", {opacity: 1, duration: .5}, s)
+  .to("#P_hilo", {stroke: "#ffb15a", duration: .5}, s + 1.5)
+  .to("#PT", {opacity: 1, duration: .6}, s + 2.5)
+  .to("#P_panto", {x: 1960, duration: 7, ease: "none"}, s + 3);
+// el punto de contacto sigue al zigzag
+const zig = [[0, 545], [160, 526], [960, 594], [1760, 526], [1920, 545]];
+const yAt = x => { for (let i = 0; i < zig.length - 1; i++) { const [a, ya] = zig[i], [b, yb] = zig[i + 1]; if (x >= a && x <= b) return ya + (yb - ya) * (x - a) / (b - a); } return 545; };
+const proxy = {x: -40};
+tl.to(proxy, {x: 1960, duration: 7, ease: "none", onUpdate: () => document.getElementById("P_dot").setAttribute("cy", yAt(proxy.x))}, s + 3)
+  .to("#vP", {opacity: 0, duration: .5}, T.alimentacion - .3);
+
+// ALIMENTACIÓN
+s = T.alimentacion;
+tl.set("#L_tren", {x: 1700 - 1400 + 600}, s - .01)
+  .to("#vL", {opacity: 1, duration: .5}, s)
+  .to("#L_sub", {opacity: 1, duration: .6}, s + .3)
+  .to("#L_feeder, #L_feedcon", {opacity: 1, strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut"}, s + 1.6)
+  .to("#T_feeder", {opacity: 1, duration: .5}, s + 2.6)
+  .to("#F_ida", {opacity: 1, duration: .3}, s + 3.4)
+  .fromTo("#F_ida", {strokeDashoffset: 0}, {strokeDashoffset: -440, duration: 6, ease: "none"}, s + 3.4)
+  .to("#F_vuelta", {opacity: 1, duration: .3}, s + 6)
+  .fromTo("#F_vuelta", {strokeDashoffset: 0}, {strokeDashoffset: -440, duration: 4, ease: "none"}, s + 6)
+  .to("#T_vuelta", {opacity: 1, duration: .5}, s + 6.3)
+  .to("#vL", {opacity: 0, duration: .5}, T.canton - .3);
+
+// CANTONES
+s = T.canton;
+gsap.set("#C1, #C2, #C_pesos", {opacity: 0});
+tl.to("#vC", {opacity: 1, duration: .5}, s)
+  .to("#C1", {opacity: 1, duration: .6}, s + .5)
+  .to("#C2", {opacity: 1, duration: .6}, s + 1.2)
+  .to("#CT1", {opacity: 1, duration: .5}, s + 1.8)
+  .to("#C_pesos", {opacity: 1, duration: .6}, s + 4)
+  .to("#CT2", {opacity: 1, duration: .5}, s + 4.4)
+  .to("#C_pesos rect", {y: "+=14", duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut"}, s + 5.5)
+  .to("#C_solape", {opacity: .18, duration: .6}, s + 9.5)
+  .to("#CT3", {opacity: 1, duration: .5}, s + 9.8)
+  .to("#vC", {opacity: 0, duration: .5}, T.cierre - .3);
+
+// CIERRE
+s = T.cierre;
+tl.to("#vF", {opacity: 1, duration: .5}, s)
+  .to(".fi", {opacity: 1, x: 20, duration: .4, stagger: .55}, s + .3)
+  .to("#F_warn", {opacity: 1, duration: .6}, s + 6.8)
+  .fromTo("#F_warn", {scale: .9, transformOrigin: "1440px 540px"}, {scale: 1, duration: .6, ease: "back.out(2)"}, s + 6.8);
+
+window.seekTo(0);
+window.LISTO = true;
+</script>
+</body>
+</html>
