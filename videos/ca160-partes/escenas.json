@@ -1,0 +1,15 @@
+[
+  {"id": "intro", "texto": "La CA-160 es la catenaria de Adif para líneas convencionales de hasta ciento sesenta kilómetros por hora, en corriente continua. Vamos a ver, pieza a pieza, cómo está hecha."},
+  {"id": "poste", "texto": "Todo se apoya en los postes metálicos, de tipo X o Z, anclados con pernos a su cimentación. Entre la cara del poste y el carril más cercano hay un metro noventa."},
+  {"id": "tierra", "texto": "Por lo alto, un cable de tierra de aluminio-acero, el LA-110, une todos los postes y los conecta a tierra."},
+  {"id": "mensula", "texto": "De cada poste sale la ménsula: un conjunto de tubos, aislado del poste, que lleva los conductores hasta encima de la vía."},
+  {"id": "sustentador", "texto": "Arriba va el sustentador: un cable de cobre de ciento cincuenta y tres milímetros cuadrados, tensado a mil cuatrocientos veinticinco kilos."},
+  {"id": "hilos", "texto": "Debajo, dos hilos de contacto de cobre ranurado, de ciento siete milímetros cuadrados, tensados a mil cincuenta kilos cada uno. Van a cinco metros treinta sobre el carril, y un metro cuarenta por debajo del sustentador en el apoyo."},
+  {"id": "pendolas", "texto": "Los une el pendolado: péndolas de cobre extraflexible, colocadas por parejas separadas medio metro. Son conductoras, así que sustentador e hilos quedan al mismo potencial."},
+  {"id": "vano", "texto": "La distancia entre dos postes es el vano. En recta, como máximo, sesenta metros."},
+  {"id": "zigzag", "texto": "Visto desde arriba, el atirantado coloca los hilos en zigzag, veinte centímetros a cada lado del eje de la vía. Así el pantógrafo se desgasta de forma uniforme."},
+  {"id": "canton", "texto": "La catenaria se divide en cantones de hasta mil doscientos metros. En sus extremos, poleas y contrapesos compensan por separado el sustentador y los hilos, para mantener la tensión con frío o con calor. En el centro del cantón hay un punto fijo."},
+  {"id": "seccionamiento", "texto": "Entre un cantón y el siguiente está el seccionamiento, de tres o cuatro vanos. Las dos catenarias corren en paralelo y el pantógrafo pasa de una a otra sin perder el contacto."},
+  {"id": "alimentacion", "texto": "La energía sale de la subestación de tracción por los feeders, llega al tren por los hilos de contacto y vuelve a la subestación por los carriles."},
+  {"id": "cierre", "texto": "Postes, cable de tierra, ménsulas, sustentador, dos hilos de contacto, péndolas, atirantado y compensación. Eso es la CA-160. Y recuerda: trátala siempre como si estuviera en tensión."}
+]

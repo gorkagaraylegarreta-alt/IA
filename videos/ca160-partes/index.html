@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>CA-160, pieza a pieza</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#0b1626; color:#eef5ff; font-family:"DejaVu Sans",sans-serif }
+  svg { position:absolute; inset:0 }
+  #progress { position:absolute; inset:0 0 auto; height:5px; background:#233953 }
+  #bar { width:100%; height:100%; background:#ffb703; transform-origin:left }
+  header { position:absolute; left:80px; right:80px; top:50px; height:131px; border-bottom:1px solid #38516a }
+  #kicker,#view { color:#a5c5e6; font-size:17px; font-weight:bold; letter-spacing:3px }
+  #view { position:absolute; right:0; top:0 }
+  h1 { display:flex; align-items:center; gap:24px; margin:15px 0 0; font-size:56px; line-height:1.12 }
+  #number { color:#ffb703; border:1px solid #8c6a29; border-radius:8px; padding:10px 12px; font-size:23px; font-variant-numeric:tabular-nums }
+  #card { position:absolute; left:80px; top:300px; width:400px; padding:29px 28px 26px; border:1px solid #ad7c26; border-radius:18px; background:linear-gradient(140deg,#192d44f5,#0d192cf5); box-shadow:0 19px 45px #050b1690 }
+  #card::before { content:""; display:block; width:46px; height:4px; border-radius:4px; background:#ffb703; margin-bottom:24px }
+  #piece { font-size:30px; line-height:1.16; font-weight:bold }
+  #card.intro #piece { font-size:68px; letter-spacing:-4px }
+  .datum { border-top:1px solid #35506b; padding-top:15px; margin-top:19px }
+  .value { color:#ffd17d; font-size:26px; line-height:1.2; font-weight:bold; font-variant-numeric:tabular-nums }
+  .caption { color:#afc7df; font-size:17px; line-height:1.24; margin-top:5px }
+  #sub { position:absolute; left:180px; right:180px; bottom:35px; min-height:90px; display:grid; place-items:center; padding:17px 36px; background:#080f1de8; border:1px solid #28415a; border-radius:15px; text-align:center; font-size:27px; line-height:1.36 }
+  .label { font-size:23px; font-weight:bold; fill:#e1edfb }
+  .small { font-size:19px; font-weight:bold; fill:#b5cce5 }
+  .measure { font-size:25px; font-weight:bold; fill:#ffd17d }
+  .label,.small,.measure { paint-order:stroke; stroke:#101f33; stroke-width:5px; stroke-linejoin:round }
+</style>
+<body>
+<svg id="art" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#0b1626"/><stop offset="1" stop-color="#13263f"/></linearGradient>
+    <radialGradient id="horizon"><stop stop-color="#466985" stop-opacity=".43"/><stop offset="1" stop-color="#213e5b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="metal"><stop stop-color="#304760"/><stop offset=".27" stop-color="#6588b2"/><stop offset=".51" stop-color="#bad7ed"/><stop offset=".71" stop-color="#8fb3d9"/><stop offset="1" stop-color="#3d5875"/></linearGradient>
+    <linearGradient id="tube" x2="0" y2="1"><stop stop-color="#d7ecff"/><stop offset=".35" stop-color="#8fb3d9"/><stop offset="1" stop-color="#405a79"/></linearGradient>
+    <linearGradient id="concrete" x2="0" y2="1"><stop stop-color="#647e99"/><stop offset="1" stop-color="#30435d"/></linearGradient>
+    <linearGradient id="train" x2="0" y2="1"><stop stop-color="#f1f7fd"/><stop offset=".29" stop-color="#c2d6e9"/><stop offset=".72" stop-color="#789bb7"/><stop offset="1" stop-color="#476882"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#14263a"/><stop offset="1" stop-color="#375e78"/></linearGradient>
+    <radialGradient id="spark"><stop stop-color="#fffbd6"/><stop offset=".18" stop-color="#ffd070"/><stop offset="1" stop-color="#ffb703" stop-opacity="0"/></radialGradient>
+    <pattern id="stones" width="57" height="25" patternUnits="userSpaceOnUse">
+      <rect width="57" height="25" fill="#23364b"/>
+      <path d="m4 6 4-1 2 2-4 2zm20 13 5-2 3 2-5 2zm14-13 5-2 3 2-4 2zm11 15 4-2 2 2-4 2z" fill="#57718b" opacity=".55"/>
+      <circle cx="17" cy="10" r="1.5" fill="#9aa8ac" opacity=".52"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="190%"><feDropShadow dx="5" dy="9" stdDeviation="8" flood-color="#040a13" flood-opacity=".67"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ffb703"/></marker>
+    <clipPath id="stage"><rect x="0" y="190" width="1920" height="708"/></clipPath>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1260" cy="530" rx="1130" ry="670" fill="url(#horizon)"/>
+  <g id="landscape"></g>
+  <g clip-path="url(#stage)"><g id="camera"></g></g>
+</svg>
+<div id="progress"><div id="bar"></div></div>
+<header><div id="kicker">FORMACIÓN · CATENARIA CA-160</div><div id="view"></div>
+<h1><span id="number"></span><span id="title"></span></h1></header>
+<aside id="card"><div id="piece"></div><div id="data"></div></aside>
+<div id="sub"></div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const set = (el, attrs) => { for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value); return el; };
+const svg = (p, tag, attrs = {}) => p.appendChild(set(document.createElementNS("http://www.w3.org/2000/svg", tag), attrs));
+const group = (p, transform = "") => svg(p, "g", {transform});
+const rect = (p,x,y,width,height,fill,more={}) => svg(p,"rect",{x,y,width,height,fill,...more});
+const circle = (p,cx,cy,r,fill,more={}) => svg(p,"circle",{cx,cy,r,fill,...more});
+const shape = (p,d,fill,more={}) => svg(p,"path",{d,fill,...more});
+const line = (p,d,stroke,width=3,more={}) => shape(p,d,"none",{stroke,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",...more});
+const label = (p,x,y,value,cls="label",anchor="middle") => {
+  const t=svg(p,"text",{x,y,class:cls,"text-anchor":anchor}); t.textContent=value; return t;
+};
+const steel="#8fb3d9", gold="#ffb703", copper="#e08a3c", lightCopper="#f2a65a", green="#6fd3a5", violet="#c77dff", cyan="#4cc9f0";
+const shadow={filter:"url(#shadow)"}, glow={filter:"url(#glow)"};
+const translate=(x,y)=>`translate(${x} ${y})`;
+const range=n=>Array.from({length:n},(_,i)=>i);
+const clamp=n=>Math.max(0,Math.min(1,n));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fade=(el,value)=>el.setAttribute("opacity",clamp(value));
+const move=(el,x,y)=>el.setAttribute("transform",translate(x,y));
+const sceneMount=(x=535,y=207)=>group(group($("camera")),translate(x,y));
+const bolt=(p,x,y,r=5)=>{
+  shape(p,`M${x-r} ${y}l${r/2} ${-r}h${r}l${r/2} ${r}l${-r/2} ${r}h${-r}z`,"#b8ccdf",{stroke:"#344b65","stroke-width":1.5});
+  circle(p,x-1,y-1,r*.35,"#eef6fc");
+};
+function dimension(p,x1,y1,x2,y2,value,tx,ty) {
+  const g=group(p), vertical=x1===x2;
+  const tick=vertical?"h28":"v28";
+  line(g,`M${x1-(vertical?14:0)} ${y1-(vertical?0:14)}${tick} M${x2-(vertical?14:0)} ${y2-(vertical?0:14)}${tick}`,"#ae833c",2);
+  return {g, shaft:line(g,`M${x1} ${y1}L${x2} ${y2}`,gold,2.5,{"marker-start":"url(#arrow)","marker-end":"url(#arrow)"}),text:label(g,tx,ty,value,"measure"),x1,y1,x2,y2};
+}
+function revealDimension(dim,progress) {
+  const f=clamp(progress);
+  fade(dim.g,f*5);
+  fade(dim.text,(f-.4)*2);
+  dim.shaft.setAttribute("d",`M${dim.x1} ${dim.y1}L${lerp(dim.x1,dim.x2,f)} ${lerp(dim.y1,dim.y2,f)}`);
+}
+function leader(p,d,x,y,t,anchor="start") {
+  line(p,d,"#7695b4",2);
+  label(p,x,y,t,"small",anchor);
+}
+const stars=group($("landscape"));
+for (const i of range(115)) {
+  circle(stars,(61+i*137.51)%1930,(17+i*51.37)%535,i%11===0?2:1.1,"#c4dbee",{opacity:.12+(i%7)*.055});
+}
+const mountains=[
+  shape($("landscape"),"M-220 680-20 518 139 489 280 529 463 380 548 405 683 502 831 438 927 460 1099 333 1179 354 1329 475 1453 417 1553 451 1769 335 1934 439 2160 510V1080H-220Z","#1c334d"),
+  shape($("landscape"),"M-220 690 34 596 182 534 310 584 464 527 517 546 650 594 827 505 1020 607 1151 547 1303 573 1503 489 1664 555 1784 535 1962 598 2160 543V1080H-220Z","#172b42"),
+  shape($("landscape"),"M-220 715 43 693 233 640 366 667 584 617 758 686 915 644 1069 686 1254 621 1407 675 1570 629 1770 694 1950 632 2160 675V1080H-220Z","#122238")
+];
+function post(p,x,top,base,width=40) {
+  const foot=group(p,translate(x,base));
+  shape(foot,`M-52 1-30-13H39L53 1 43 14H-53Z`,"#7b91a7");
+  rect(foot,-53,1,96,29,"url(#concrete)",{rx:3});
+  shape(foot,"M43 1 53-7V20L43 30Z","#23374d");
+  rect(foot,-38,-7,76,8,"url(#metal)",{rx:2});
+  for(const bx of [-30,29]) {rect(foot,bx-2,-19,4,15,"#a9bfd5");bolt(foot,bx,-9,5);}
+  const mast=group(p,translate(x,base));
+  const h=base-top, half=width/2;
+  rect(mast,-half,-h,width,h-7,"#253e58");
+  let braces="";
+  for(let y=-h+15;y< -28;y+=37) braces+=`M${-half+5} ${y}L${half-4} ${y+22}M${half-4} ${y+22}H${-half+5}`;
+  line(mast,braces,"#6688aa",4);
+  rect(mast,-half-2,-h,9,h-7,"url(#metal)");
+  rect(mast,half-6,-h,11,h-7,"url(#metal)");
+  rect(mast,-half-5,-h-5,width+13,9,"url(#metal)",{rx:2});
+  return {mast,foot,x,base};
+}
+function rail(p,y,x1=-30,x2=1340) {
+  rect(p,x1,y+4,x2-x1,32,"url(#stones)",{rx:8});
+  for(let x=x1+10;x<x2-23;x+=39) rect(p,x,y+6,23,9,"#76675f",{rx:2});
+  line(p,`M${x1} ${y+3}H${x2}`,"#415973",11);
+  line(p,`M${x1} ${y-2}H${x2}`,"#a9c1d8",4);
+}
+function railSection(p,x,y) {
+  shape(p,`M${x-13} ${y}h26v7h-9v13h13v5h-34v-5h13v-13h-9z`,"url(#metal)",{stroke:"#a7c3dd","stroke-width":1});
+}
+function insulator(p,x,y,angle) {
+  const g=group(p,`${translate(x,y)} rotate(${angle})`);
+  rect(g,-31,-5,62,10,"#819eb8",{rx:4});
+  for(const dx of [-19,-7,5,17]) {
+    svg(g,"ellipse",{cx:dx,cy:0,rx:5,ry:13,fill:"#ad8764",stroke:"#f1cb92","stroke-width":2});
+  }
+  return g;
+}
+function transverse(id) {
+  const p=sceneMount();
+  line(p,"M74 559H1110","#4a6582",2);
+  shape(p,"M507 557 552 519H877L931 557Z","url(#stones)");
+  rect(p,560,525,305,13,"#74665f",{rx:3});
+  railSection(p,610,502); railSection(p,812,502);
+  const support=post(p,310,65,534,53);
+  const dim=[];
+  if(id==="poste") {
+    leader(p,"M279 259H190L143 222",137,219,"Alas y presillas","end");
+    leader(p,"M276 521H184L148 487",142,483,"Placa y pernos","end");
+    line(p,"M340 473V509M610 473V497","#ae833c",2,{"stroke-dasharray":"4 6"});
+    dim.push(dimension(p,340,465,610,465,"1,90 m",475,449));
+  }
+  const assembly=group(p);
+  const braces=group(assembly);
+  line(braces,"M339 108 666 183H792 M339 184H792 M565 185 593 263 706 317","#263f59",17);
+  line(braces,"M339 108 666 183H792 M339 182H792 M565 184 593 260 706 314","url(#tube)",11);
+  line(braces,"M629 183V196 M718 182V205",steel,7);
+  for(const [x,y] of [[565,183],[667,183],[779,183],[592,261]]) bolt(braces,x,y,5);
+  const isolators=group(assembly);
+  insulator(isolators,399,122,13); insulator(isolators,399,182,0);
+  if(id==="mensula") {
+    leader(p,"M405 114 451 58H546",555,62,"Aisladores");
+    leader(p,"M682 186 754 231H827",836,237,"Tubo y tirante");
+    leader(p,"M661 293 724 365H795",804,373,"Brazo de atirantado");
+  }
+  const carrier=group(p), contacts=group(p);
+  line(carrier,"M718 188V209","#abc7dd",7);
+  circle(carrier,718,210,22,"url(#spark)",{opacity:.48});
+  circle(carrier,718,210,11,copper,{stroke:"#ffcd92","stroke-width":3});
+  circle(carrier,715,207,3,"#ffe8bc");
+  if(id==="sustentador") leader(carrier,"M736 210H828L870 248H945",954,255,"Sustentador");
+  line(contacts,"M716 224V300 M723 224V300","#a4b9cc",3);
+  for(const x of [705,732]) {
+    circle(contacts,x,318,12,copper,{stroke:"#ffca90","stroke-width":2.5,...glow});
+    line(contacts,`M${x-4} 313h8`,"#ffe0b8",2);
+  }
+  if(id==="hilos") {
+    line(p,"M741 210H855M748 318H1049M820 502H1049","#ae833c",2,{"stroke-dasharray":"4 6"});
+    dim.push(dimension(p,846,210,846,318,"1,40 m",913,274));
+    dim.push(dimension(p,1033,318,1033,502,"5,30 m",1100,414));
+  }
+  return (u)=>{
+    const growth=id==="poste"?1-(1-clamp(u*5))**3:1;
+    support.mast.setAttribute("transform",`${translate(310,534)} scale(1 ${growth})`);
+    fade(assembly,id==="poste"?0:1);
+    const a=id==="mensula"?1-(1-clamp(u*5))**3:1;
+    braces.setAttribute("transform",`translate(339 0) scale(${a} 1) translate(-339 0)`);
+    fade(isolators,id==="mensula"?u*6-.5:1);
+    fade(carrier,id==="sustentador"?u*5-.5:Number(id==="hilos"));
+    fade(contacts,id==="hilos"?u*5-.5:0);
+    dim.forEach((d,i)=>revealDimension(d,u*4-.5-i*.2));
+  };
+}
+function train(p,base=580) {
+  const car=group(p), body=group(car,translate(0,base));
+  const pant=group(body);
+  const arms=line(pant,"M210 -110 270 -170 247 -230 M252 -110 270 -170","#9db6cb",7);
+  const joint=circle(pant,274,-170,6,"#304e69",{stroke:steel,"stroke-width":2});
+  rect(body,193,-120,78,12,"#486580",{rx:5});
+  shape(body,"M10-100Q14-114 35-114H495Q533-113 559-92L602-44Q615-26 597-17H12Q0-18 0-32V-82Q0-95 10-100Z","url(#train)",shadow);
+  shape(body,"M495-105Q527-106 548-89L576-60H515L490-90Z","url(#glass)",{stroke:"#7195ae","stroke-width":2});
+  for(const x of [46,107,179,240,312,373,434]) {
+    rect(body,x,-93,45,26,"url(#glass)",{rx:5,stroke:"#7399b8","stroke-width":1.5});
+    line(body,`M${x+6} -88h21`,"#6a99b3",1.5,{opacity:.5});
+  }
+  line(body,"M9 -52H578","#e8a752",5);
+  line(body,"M27 -24H582","#284763",4);
+  for(const x of [62,112,461,506]){
+    circle(body,x,-14,13,"#101f31",{stroke:"#61809b","stroke-width":2});
+    circle(body,x,-14,5,"#849fb6");
+  }
+  shape(body,"M570-48h19l9 9h-23z","#fff0bd",glow);
+  const shoe=group(body);
+  rect(shoe,221,0,55,7,"#bed7e9",{rx:3});
+  const spark=circle(shoe,248,1,28,"url(#spark)");
+  function contact(y,intensity=1) {
+    const relative=y-base;
+    const bend=(relative-111)/2;
+    arms.setAttribute("d",`M210 -111 274 ${bend} 247 ${relative+3} M250 -111 274 ${bend}`);
+    set(joint,{cy:bend});
+    move(shoe,0,relative);
+    fade(spark,intensity);
+  }
+  return {car,contact};
+}
+function pair(p,d,dy=8) {
+  return [line(p,d,copper,5),line(p,d,lightCopper,4,{transform:translate(0,dy)})];
+}
+function curtain(p) {
+  const clip=svg(document.querySelector("defs"),"clipPath",{id:"intro-draw"});
+  const mask=rect(clip,-90,0,0,650,"white");
+  p.setAttribute("clip-path","url(#intro-draw)");
+  return f=>mask.setAttribute("width",1470*clamp(f));
+}
+function longitudinal(id) {
+  const intro=id==="intro";
+  const p=sceneMount(intro?425:535,intro?213:207);
+  const yRail=580, top=83, support=167, contact=330;
+  const xs=[78,665,1252], span=xs[1]-xs[0];
+  rail(p,yRail,-60,1380);
+  const poles=group(p), fittings=group(p), cables=group(p), hangers=group(cables);
+  const earth=group(p);
+  for(const x of xs) {
+    post(poles,x,top,yRail,33);
+    line(fittings,`M${x+16} 116l51 46h-54 M${x+49} 164l-16 130 11 40`,"url(#tube)",7);
+    insulator(fittings,x+34,163,0);
+    bolt(fittings,x+44,330,5);
+  }
+  const d=`M-60 202Q9 188 78 167Q371.5 327 665 167Q958.5 327 1252 167Q1316 191 1380 202`;
+  const carrier=line(cables,d,steel,5);
+  line(cables,d,"#d2e5f5",1.4,{transform:"translate(0 -2)"});
+  pair(cables,"M-60 330H1380");
+  const pairs=[];
+  for(const a of xs.slice(0,-1)) for(const i of range(6)) {
+    const x=a+67+i*90;
+    const g=group(hangers);
+    for(const dx of [-8,8]) {
+      const t=(x+dx-a)/span, y=support+320*t*(1-t);
+      line(g,`M${x+dx} ${y}V${contact+(dx>0?8:0)}`,id==="pendolas"?"#e8bc82":"#91a8be",3);
+      circle(g,x+dx,y,3.5,"#cbd9e7");
+      circle(g,x+dx,contact+(dx>0?8:0),3,"#f8ba7e");
+    }
+    pairs.push({x,g});
+  }
+  if(intro) {
+    const reveal=curtain(cables), t=train(p,yRail);
+    return u=>{
+      reveal(u*3.4-.18);
+      fade(poles,u*5); fade(fittings,u*5-.3);
+      move(t.car,lerp(-670,1520,clamp((u-.20)/.67)),0);
+      t.contact(334,.6+.38*Math.cos(u*96)**2);
+    };
+  }
+  if(id==="tierra") {
+    const path=line(earth,"M-48 97 78 77Q371.5 116 665 77Q958.5 116 1252 77L1370 100",green,6);
+    const length=path.getTotalLength();
+    path.setAttribute("stroke-dasharray",length);
+    xs.forEach(x=>circle(earth,x,77,7,green,{stroke:"#d0ffeb","stroke-width":2}));
+    const ground=group(p);
+    line(ground,"M665 84V524L719 558V596M695 596H743M702 607H736M710 618H728",green,4);
+    label(ground,755,530,"Toma de tierra","small","start");
+    label(earth,364,50,"LA-110","label");
+    fade(cables,.35); fade(fittings,.65);
+    return u=>{path.setAttribute("stroke-dashoffset",length*(1-clamp(u*3)));fade(ground,u*4-.8);};
+  }
+  if(id==="vano") {
+    const dim=dimension(p,78,451,665,451,"60 m",371,433);
+    line(p,"M78 405V497M665 405V497","#c59644",2,{"stroke-dasharray":"5 7"});
+    return u=>revealDimension(dim,u*3-.3);
+  }
+  const focus=pairs[3].x;
+  const detail=group(p);
+  leader(detail,`M${focus} 343v48l22 24h66`,focus+95,422,"Pareja de péndolas");
+  const dim=dimension(detail,focus-8,369,focus+8,369,"0,5 m",focus,462);
+  const pulse=circle(p,78,167,9,"#fff2b4",glow);
+  const length=carrier.getTotalLength();
+  let low=0, high=length;
+  for(let i=0;i<20;i++) {
+    const middle=(low+high)/2;
+    if(carrier.getPointAtLength(middle).x<focus-8) low=middle;
+    else high=middle;
+  }
+  const junction=(low+high)/2;
+  return u=>{
+    pairs.forEach(({g},i)=>fade(g,u*5-.05*(i%6)));
+    revealDimension(dim,u*6-.3);
+    fade(detail,u*7-.25);
+    const cycle=(u*3.6)%1;
+    let x,y;
+    if(cycle<.38) {
+      ({x,y}=carrier.getPointAtLength(lerp(length*.095,junction,cycle/.38)));
+    } else if(cycle<.68) {
+      x=focus-8;
+      const t=(x-78)/span;
+      y=lerp(support+320*t*(1-t),contact,(cycle-.38)/.30);
+    } else {
+      x=lerp(focus-8,focus+250,(cycle-.68)/.32);
+      y=contact;
+    }
+    set(pulse,{cx:x,cy:y,opacity:Math.min(1,cycle*17,(1-cycle)*17)*clamp(u*7-1)});
+  };
+}
+function zigzag() {
+  const p=sceneMount();
+  rect(p,30,211,1250,252,"url(#stones)",{rx:20});
+  for(const i of range(32)) rect(p,50+i*38,234,16,211,"#625c59",{rx:3});
+  for(const y of [260,418]) {
+    line(p,`M36 ${y}H1275`,"#344d68",15);
+    line(p,`M36 ${y-3}H1275`,"#a6c0d8",5);
+  }
+  line(p,"M37 340H1275","#a5c2de",2,{"stroke-dasharray":"15 13"});
+  label(p,78,385,"Eje de vía","small","start");
+  const points=[[35,320],[200,301],[655,379],[1110,301],[1275,326]];
+  for(const [x,y] of points.slice(1,-1)) {
+    rect(p,x-17,127,34,34,"url(#metal)",{rx:5});
+    line(p,`M${x} 154V${y}`,"#4e7191",9);
+    line(p,`M${x-2} 154V${y}`,"#b6cee3",3);
+    bolt(p,x,y,7);
+  }
+  pair(p,points.map(([x,y],i)=>`${i?"L":"M"}${x} ${y}`).join(" "),7);
+  const a=dimension(p,130,301,130,340,"−20 cm",96,292);
+  const b=dimension(p,655,340,655,382,"+20 cm",725,367);
+  const mover=group(p);
+  rect(mover,-10,248,20,184,"#d8e8f4",{rx:7,stroke:"#334c63","stroke-width":3});
+  const dot=circle(mover,0,0,19,"url(#spark)");
+  const core=circle(mover,0,0,5,"#fff4bb",glow);
+  return u=>{
+    const x=lerp(35,1275,clamp((u-.06)/.9));
+    const i=Math.max(1,points.findIndex(([px])=>px>=x));
+    const [aX,aY]=points[i-1], [bX,bY]=points[i];
+    const y=lerp(aY,bY,(x-aX)/(bX-aX))+3;
+    move(mover,x,0); set(dot,{cy:y}); set(core,{cy:y});
+    revealDimension(a,u*4-.4); revealDimension(b,u*4-.65);
+  };
+}
+function counterweight(p,x,y,side,color) {
+  const g=group(p,translate(x,y));
+  const pulleyX=side*29, w=side*45;
+  line(g,`M0 0H${pulleyX}`,color,4);
+  circle(g,pulleyX,0,18,"url(#metal)",{stroke:"#3e566c","stroke-width":3});
+  circle(g,pulleyX,0,10,"#31455f",{stroke:"#a9c2db","stroke-width":2});
+  bolt(g,pulleyX,0,4);
+  const cord=line(g,`M${w} 0V130`,"#a9bcd1",3);
+  const weight=group(g);
+  for(const i of range(5)) {
+    const z=i*12;
+    rect(weight,w-16,z,32,9,"url(#metal)");
+    svg(weight,"ellipse",{cx:w,cy:z+9,rx:16,ry:4,fill:"url(#metal)",stroke:"#2d4560","stroke-width":1});
+    svg(weight,"ellipse",{cx:w,cy:z,rx:16,ry:4,fill:i===0?color:"#8bacc6"});
+  }
+  return delta=>{move(weight,0,130+delta);set(cord,{d:`M${w} 0V${130+delta}`});};
+}
+function canton() {
+  const p=sceneMount();
+  const base=565;
+  rail(p,base,31,1280);
+  const xx=[149,390,655,920,1161];
+  xx.forEach((x,i)=>post(p,x,i===0||i===4?100:157,base,33));
+  const cable=group(p);
+  line(cable,"M149 142 244 217 Q320 255 390 205 Q522 278 655 205 Q788 278 920 205 Q990 255 1066 217 L1161 142",steel,5);
+  pair(cable,"M149 232 246 318H1064L1161 232");
+  for(const x of xx.slice(1,-1)) {
+    line(cable,`M${x} 206v113m9-105v112`,"#a7bbcf",3);
+  }
+  const weights=[
+    counterweight(p,149,142,-1,steel),counterweight(p,149,232,1,copper),
+    counterweight(p,1161,142,1,steel),counterweight(p,1161,232,-1,copper)
+  ];
+  const fixed=group(p);
+  line(fixed,"M603 332 655 373 707 332",gold,4);
+  shape(fixed,"M655 307l12 12-12 12-12-12Z",gold,glow);
+  label(fixed,655,408,"Punto fijo");
+  label(p,72,344,"Sust.","small");
+  label(p,227,449,"Hilos","small");
+  label(p,1236,344,"Sust.","small");
+  label(p,1086,449,"Hilos","small");
+  const dim=dimension(p,149,77,1161,77,"1.200 m",655,57);
+  const therm=group(p,translate(615,448));
+  rect(therm,0,0,15,61,"#1a2e46",{rx:8,stroke:"#a5c0d9","stroke-width":2});
+  const mercury=rect(therm,4,18,7,42,"#f2a65a",{rx:3});
+  const bulb=circle(therm,7.5,58,12,"#f2a65a",{stroke:"#a5c0d9","stroke-width":2});
+  const degrees=label(therm,34,39,"Calor","small","start");
+  return u=>{
+    revealDimension(dim,u*3-.2); fade(fixed,u*4-.7);
+    const phase=Math.sin(u*2*Math.PI*1.45);
+    weights.forEach((update,i)=>update(phase*(i%2?27:18)));
+    const level=lerp(11,44,(1-phase)/2), color=phase>=0?lightCopper:cyan;
+    set(mercury,{y:level,height:58-level,fill:color});set(bulb,{fill:color});
+    degrees.textContent=phase>=0?"Calor":"Frío";
+  };
+}
+function overlap() {
+  const p=sceneMount();
+  rail(p,581,22,1302);
+  const shared=rect(p,339,81,631,291,"#f4b748",{rx:18,"fill-opacity":.08,stroke:"#b78d45","stroke-dasharray":"8 9"});
+  label(p,655,116,"Tramo compartido","small");
+  const xs=[84,373,655,937,1226];
+  xs.forEach(x=>post(p,x,139,581,30));
+  const left="M36 318H655Q835 315 937 275L1226 190";
+  const right="M84 181 373 260Q525 306 655 318H1285";
+  line(p,"M36 198Q208 252 373 196Q514 247 655 196Q796 240 937 169L1226 145",steel,4);
+  line(p,"M84 142 373 161Q514 224 655 179Q796 234 937 181Q1081 242 1285 187","#a19dd2",4);
+  for(const [x,y,z] of [[190,231,318],[481,225,318],[766,218,309],[1040,162,245]]) {
+    line(p,`M${x} ${y}V${z}m11 ${y-z}V${z+7}`,"#8cabca",2.5);
+  }
+  for(const [x,y,z] of [[247,155,225],[540,201,302],[827,206,318],[1117,210,318]]) {
+    line(p,`M${x} ${y}V${z}m11 ${y-z}V${z+7}`,"#a19dd2",2.5);
+  }
+  pair(p,left);
+  line(p,right,"#d99ce8",5);line(p,right,"#f0c0ee",4,{transform:"translate(0 8)"});
+  bolt(p,84,181,7); bolt(p,1226,190,7);
+  label(p,172,292,"Cantón A","small");
+  label(p,1151,295,"Cantón B","small");
+  const t=train(p,581);
+  return u=>{
+    move(t.car,lerp(-195,910,clamp(u*1.05)),0);
+    t.contact(326,.85);
+    shared.setAttribute("fill-opacity",.055+.045*Math.sin(Math.PI*u));
+  };
+}
+function transformer(p,x,y) {
+  const g=group(p,translate(x,y));
+  rect(g,0,18,112,94,"url(#metal)",{rx:7,...shadow});
+  for(const dx of [12,27,42,57,72,87,102]) rect(g,dx,30,7,71,"url(#tube)",{rx:2});
+  rect(g,-5,11,123,15,"url(#tube)",{rx:4});
+  for(const x of [23,55,87]) {
+    line(g,`M${x} -19V12`,"#a4b8d0",4);
+    for(const z of [0,-8,-16]) svg(g,"ellipse",{cx:x,cy:z,rx:8,ry:3.5,fill:"#d4af89"});
+  }
+  return g;
+}
+function supply() {
+  const p=sceneMount();
+  rail(p,581,22,1300);
+  const building=group(p,translate(52,390));
+  shape(building,"M0 37 120-29 240 37V184H0Z","url(#concrete)",shadow);
+  shape(building,"M240 37 265 23V163L240 184Z","#283e56");
+  shape(building,"M-10 38 120-38 266 22 239 44 120-15 0 48Z","#728da8");
+  rect(building,20,58,100,39,"url(#glass)",{rx:4,stroke:"#83a0ba","stroke-width":2});
+  for(const x of [30,59,88]) rect(building,x,65,17,22,"#79b8d6",{opacity:.47,rx:2});
+  rect(building,141,68,74,116,"#283d55",{rx:5,stroke:"#849eb3","stroke-width":2});
+  shape(building,"M179 93h16l-11 23h15l-27 30 8-22h-14Z",gold);
+  label(p,157,344,"Subestación","label");
+  transformer(p,326,428);
+  label(p,383,620,"Transformador","small");
+  for(const x of [564,1216]) {
+    post(p,x,144,580,31);
+    line(p,`M${x+12} 172l38 51h-38`,"url(#tube)",7);
+  }
+  line(p,"M488 221H614Q915 316 1264 221",steel,4);
+  for(const x of [704,826,950,1074,1186]) {
+    const t=(x-614)/650, y=221+190*t*(1-t);
+    line(p,`M${x} ${y}V324m10 ${y-324}V332`,"#95afc8",2.5);
+  }
+  pair(p,"M489 324H1290");
+  const t=train(p,581);
+  move(t.car,681,0); t.contact(332,.86);
+  const paths=[
+    {d:"M381 408V117Q381 106 394 106H564V324",c:violet},
+    {d:"M564 324H929",c:lightCopper},
+    {d:"M929 332V489H1187V579",c:gold},
+    {d:"M1187 580H447Q381 580 381 546V537",c:cyan}
+  ];
+  const flows=paths.map(({d,c})=>{
+    const g=group(p);
+    line(g,d,c,5,{opacity:.62});
+    const dash=line(g,d,c,5,{"stroke-dasharray":"10 22",...glow});
+    return {g,dash};
+  });
+  label(p,484,87,"Feeder","small");
+  label(p,767,302,"Hilos de contacto","small");
+  label(p,765,620,"Retorno por los carriles","small");
+  return u=>{
+    flows.forEach(({g,dash},i)=>{
+      fade(g,u*7-i*.5);
+      dash.setAttribute("stroke-dashoffset",-u*368);
+    });
+  };
+}
+const icons=[
+  "M-9 13V-13H9V13M-9-10 9-3-9 4 9 12M-15 14h30",
+  "M0-15v16m-14 0h28m-10 6h20m-15 6h10",
+  "M-14-13v27m0-23 28 13m-28 0h28m-9 0 5 10",
+  "M-15-6Q0 11 15-6",
+  "M-15-3h30m-30 9h30",
+  "M-15-12h30m-30 24h30m-7-24v24m14-24v24",
+  "M-15-7 0 7 15-7m-30 7 15 14L15 0",
+  "M-9-13a6 6 0 1 0 12 0 6 6 0 1 0-12 0m12 0v16m-8 0h16v12h-16z"
+];
+function closing() {
+  const p=sceneMount();
+  const items=["Postes","Cable de tierra","Ménsulas","Sustentador","Dos hilos de contacto","Péndolas","Atirantado","Compensación"];
+  const rows=items.map((name,i)=>{
+    const g=group(p);
+    const accent=[steel,green,steel,steel,copper,copper,steel,gold][i];
+    rect(g,0,-29,369,56,"#1a2e46",{rx:12,stroke:"#38546e"});
+    rect(g,9,-21,44,40,"#102136",{rx:8});
+    line(group(g,translate(31,0)),icons[i],accent,2.6);
+    label(g,67,8,name,"label","start");
+    return g;
+  });
+  const sign=group(p);
+  rect(sign,440,139,616,346,"#291f26",{rx:24,stroke:gold,"stroke-width":2,...shadow});
+  rect(sign,454,153,588,318,"none",{rx:17,stroke:"#70512c","stroke-width":1});
+  shape(sign,"M748 189q6 0 11 8l47 79q5 10-6 10H696q-11 0-6-10l47-79q5-8 11-8Z",gold);
+  line(sign,"M748 220v30","#392719",7);
+  circle(sign,748,268,4,"#392719");
+  const warning=label(sign,748,354,"Trátala siempre","label");
+  const warning2=label(sign,748,404,"como si estuviera en tensión","label");
+  for(const t of [warning,warning2])t.style.cssText="font-size:34px;fill:#ffdf9c;stroke:none";
+  return u=>{
+    rows.forEach((row,i)=>{
+      const progress=clamp((u-.025-i*.05)*10);
+      fade(row,progress); move(row,lerp(0,22,progress),100+i*65);
+    });
+    const progress=clamp((u-.46)*6);
+    fade(sign,progress); move(sign,lerp(30,0,progress),0);
+  };
+}
+
+const TRANS="VISTA TRANSVERSAL", LONG="VISTA LONGITUDINAL";
+const config={
+  intro:{title:"Pieza a pieza",piece:"CA-160",view:LONG,rows:[["160 km/h","Velocidad máxima",160],["3 kV c.c.","Tensión de diseño",3]],build:longitudinal,zoom:[1,1.11,1030,570,-39,-14]},
+  poste:{title:"Poste y cimentación",piece:"Poste metálico",view:TRANS,rows:[["Tipos X o Z","Anclados con pernos"],["1,90 m","De la cara del poste al carril"]],build:transverse,zoom:[.96,1.02,960,563,8,5]},
+  tierra:{title:"Cable de tierra",piece:"Cable de tierra",view:LONG,rows:[["LA-110","Aluminio-acero"],["116,2 mm²","Sección del cable"],["< 10 Ω","Resistencia de la toma"]],build:longitudinal,zoom:[.98,1,1190,470,0,-4]},
+  mensula:{title:"Ménsula tubular",piece:"Ménsula",view:TRANS,rows:[["Tubo y tirante","Montaje sobre aisladores"],["Brazo de atirantado","Posiciona los hilos sobre la vía"]],build:transverse,zoom:[1.02,1.32,1070,455,1,12]},
+  sustentador:{title:"Sustentador",piece:"Sustentador",view:TRANS,rows:[["Cu 153 mm²","Sección de cobre",153],["1.425 kg","Tensión mecánica",1425]],build:transverse,zoom:[1.1,1.27,1190,443,5,25]},
+  hilos:{title:"Hilos de contacto",piece:"Hilos de contacto",view:TRANS,rows:[["2 × Cu 107 mm²","Cobre ranurado"],["1.050 kg","Tensión mecánica de cada hilo",1050],["5,30 m","Altura nominal sobre el carril"]],build:transverse,zoom:[1.02,1.13,1190,553,0,1]},
+  pendolas:{title:"Péndolas conductoras",piece:"Péndolas",view:LONG,rows:[["Co6 · Cu 25 mm²","Cobre extraflexible"],["0,5 m","Separación dentro de la pareja"],["Equipotenciales","Unen sustentador e hilos"]],build:longitudinal,zoom:[1.04,1.42,1050,539,68,10]},
+  vano:{title:"Vano entre postes",piece:"Vano",view:LONG,rows:[["60 m","Máximo en recta",60],["10 m","Diferencia máxima entre vanos consecutivos"]],build:longitudinal,zoom:[1.12,1,1140,533,2,0]},
+  zigzag:{title:"Atirantado y zigzag",piece:"Descentramiento",view:"VISTA EN PLANTA",rows:[["±20 cm","Descentramiento en recta"]],build:zigzag,zoom:[.98,1.02,1190,527,2,5]},
+  canton:{title:"Cantón y compensación",piece:"Compensación",view:"ESQUEMA DE CANTÓN",rows:[["1.200 m","Longitud máxima en recta",1200],["Punto fijo","En el centro del cantón"],["Compensación independiente","Para sustentador e hilos"]],build:canton,zoom:[1.06,.98,1190,520,0,0]},
+  seccionamiento:{title:"Seccionamiento",piece:"Seccionamiento",view:LONG,rows:[["3 vanos","Sin eje"],["4 vanos","Con eje"]],build:overlap,zoom:[.98,1.01,1190,515,0,0]},
+  alimentacion:{title:"Alimentación y retorno",piece:"Alimentación",view:"ESQUEMA ELÉCTRICO",rows:[["3 kV c.c.","Tensión de diseño"],["Feeder","Alimentación hacia el tren",null,violet],["Carriles","Retorno a la subestación",null,cyan]],build:supply,zoom:[.97,1.01,1190,520,0,0]},
+  cierre:{title:"La CA-160, pieza a pieza",piece:"CA-160",view:"RESUMEN",rows:[["160 km/h","Velocidad máxima"],["3 kV c.c.","Tensión de diseño"]],build:closing,zoom:[1,1.01,1070,499,0,0]}
+};
+const tl=gsap.timeline({paused:true});
+const easing=gsap.parseEase("power2.inOut");
+let total=0;
+const numberFormat=new Intl.NumberFormat("es-ES",{useGrouping:false});
+const formatInteger=n=>numberFormat.format(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const scenes=window.ESCENAS.map(({id,texto},index)=>{
+  const info=config[id], duration=window.DUR[id], start=total;
+  total+=duration;
+  const update=info.build(id), element=$("camera").lastElementChild;
+  const state={phase:0, card:0};
+  tl.to(state,{phase:1,duration,ease:"none"},start);
+  tl.to(state,{card:1,duration:.82,ease:"power2.out"},start+.13);
+  return {id,texto,index,info,duration,start,update,element,state};
+});
+window.TOTAL=total;
+let visibleScene, values=[];
+window.seekTo=time=>{
+  const t=Math.min(total,Math.max(0,time));
+  tl.totalTime(t,true);
+  const scene=scenes.findLast(s=>s.start<=t);
+  const {id,info,state,index}=scene;
+  const u=state.phase, local=t-scene.start;
+  const entering=index===0?1:clamp(local/.30);
+  const leaving=index===scenes.length-1?1:clamp((scene.duration-local)/.28);
+  if(visibleScene!==scene) {
+    for(const item of scenes) item.element.style.display=item===scene?"":"none";
+    $("number").textContent=String(index+1).padStart(2,"0");
+    $("title").textContent=info.title;
+    $("view").textContent=info.view;
+    $("sub").textContent=scene.texto;
+    $("piece").textContent=info.piece;
+    $("card").className=id;
+    $("data").replaceChildren();
+    values=info.rows.map(([,caption,,color])=>{
+      const row=document.createElement("div");
+      row.className="datum";
+      row.innerHTML='<div class="value"></div><div class="caption"></div>';
+      row.lastElementChild.textContent=caption;
+      if(color) row.firstElementChild.style.color=color;
+      $("data").append(row);
+      return row.firstElementChild;
+    });
+    visibleScene=scene;
+  }
+  info.rows.forEach(([value,,count],i)=>{
+    values[i].textContent=count==null?value:value.replace(/[\d.]+/,formatInteger(Math.round(count*state.card)));
+  });
+  $("card").style.opacity=state.card*leaving;
+  $("card").style.transform=`translateY(${24*(1-state.card)}px)`;
+  $("bar").style.transform=`scaleX(${t/total})`;
+  fade(scene.element,entering*leaving);
+  const [startZoom,endZoom,cx,cy,panX,panY]=info.zoom;
+  const drift=easing(u), scale=lerp(startZoom,endZoom,drift)+.012*(1-entering);
+  $("camera").setAttribute("transform",`translate(${cx+panX*drift} ${cy+panY*drift}) scale(${scale}) translate(${-cx} ${-cy})`);
+  mountains.forEach((m,i)=>move(m,id==="intro"?-u*(16+i*38):0,0));
+  scene.update(u);
+};
+window.seekTo(0);
+window.LISTO=true;
+</script>
+</body>
+</html>
